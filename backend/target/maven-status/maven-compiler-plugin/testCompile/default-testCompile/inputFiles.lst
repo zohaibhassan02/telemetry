@@ -1,0 +1,13 @@
+/Users/zohaib/Desktop/claude_projects/backend/src/test/java/com/quantifeel/AbstractIntegrationTest.java
+/Users/zohaib/Desktop/claude_projects/backend/src/test/java/com/quantifeel/RepositoryTest.java
+/Users/zohaib/Desktop/claude_projects/backend/src/test/java/com/quantifeel/TestcontainersConfiguration.java
+/Users/zohaib/Desktop/claude_projects/backend/src/test/java/com/quantifeel/anomaly/AnomalyControllerIT.java
+/Users/zohaib/Desktop/claude_projects/backend/src/test/java/com/quantifeel/anomaly/AnomalyServiceTest.java
+/Users/zohaib/Desktop/claude_projects/backend/src/test/java/com/quantifeel/auth/AuthControllerIT.java
+/Users/zohaib/Desktop/claude_projects/backend/src/test/java/com/quantifeel/reading/ReadingServiceTest.java
+/Users/zohaib/Desktop/claude_projects/backend/src/test/java/com/quantifeel/reading/SensorReadingRepositoryTest.java
+/Users/zohaib/Desktop/claude_projects/backend/src/test/java/com/quantifeel/seed/SeedServiceTest.java
+/Users/zohaib/Desktop/claude_projects/backend/src/test/java/com/quantifeel/sensor/ProductionLineControllerIT.java
+/Users/zohaib/Desktop/claude_projects/backend/src/test/java/com/quantifeel/sensor/SensorControllerIT.java
+/Users/zohaib/Desktop/claude_projects/backend/src/test/java/com/quantifeel/sensor/SensorRepositoryTest.java
+/Users/zohaib/Desktop/claude_projects/backend/src/test/java/com/quantifeel/user/UserRepositoryTest.java

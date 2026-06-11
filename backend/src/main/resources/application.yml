@@ -1,0 +1,39 @@
+# Base configuration shared by all profiles.
+# Datasource values fall back to the local Docker Postgres (see docker-compose.yml)
+# so `./mvnw spring-boot:run` works out of the box; prod overrides via env vars.
+spring:
+  application:
+    name: quantifeel-lite
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/quantifeel}
+    username: ${DB_USERNAME:quantifeel}
+    password: ${DB_PASSWORD:quantifeel}
+  jpa:
+    # Schema is owned by Flyway; entities are validated against it, never auto-generated.
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+
+server:
+  port: ${SERVER_PORT:8080}
+
+# Auth. The secret is a Base64-encoded HMAC key (>= 256 bits for HS256).
+# The dev default lets `./mvnw spring-boot:run` work out of the box; prod MUST
+# override JWT_SECRET via the environment (see application-prod.yml / .env.example).
+app:
+  jwt:
+    secret: ${JWT_SECRET:5nPPnsmRZG8wb5ZgiW0+eUxPbABkeVkSGRAaiaCy/TTn7PJB3LUd/FFF+JBRp6Mw}
+    expiration-ms: ${JWT_EXPIRATION_MS:86400000}
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+  api-docs:
+    path: /v3/api-docs

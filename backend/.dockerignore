@@ -1,0 +1,15 @@
+# Keep the build context small and the image reproducible: never ship build
+# output, IDE cruft, or local env into the image — the multi-stage build
+# compiles from source inside the container.
+target/
+*.class
+.git/
+.gitignore
+.idea/
+*.iml
+.vscode/
+.DS_Store
+.env
+README.md
+Dockerfile
+.dockerignore

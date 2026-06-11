@@ -1,0 +1,4 @@
+-------------------------------------------------------------------------------
+Test set: com.quantifeel.reading.SensorReadingRepositoryTest
+-------------------------------------------------------------------------------
+Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 4.942 s -- in com.quantifeel.reading.SensorReadingRepositoryTest

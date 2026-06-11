@@ -1,0 +1,68 @@
+# Full local stack: Postgres + backend API + frontend (nginx).
+#
+#   docker compose up --build          # build images and start everything
+#   docker compose up postgres         # just the DB (for `./mvnw spring-boot:run`)
+#   docker compose down                # stop
+#   docker compose down -v             # stop + wipe the DB volume (reset)
+#
+# Every value falls back to a dev-friendly default, so `docker compose up`
+# works with no .env. Copy .env.example -> .env to override (and ALWAYS set a
+# real JWT_SECRET / DB_PASSWORD for anything internet-facing).
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: quantifeel-postgres
+    environment:
+      POSTGRES_DB: ${DB_NAME:-quantifeel}
+      POSTGRES_USER: ${DB_USERNAME:-quantifeel}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-quantifeel}
+    ports:
+      - "5432:5432"
+    volumes:
+      - quantifeel-pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USERNAME:-quantifeel} -d ${DB_NAME:-quantifeel}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build:
+      context: ./backend
+    container_name: quantifeel-backend
+    environment:
+      # Reach Postgres by its service name on the compose network.
+      DB_URL: jdbc:postgresql://postgres:5432/${DB_NAME:-quantifeel}
+      DB_USERNAME: ${DB_USERNAME:-quantifeel}
+      DB_PASSWORD: ${DB_PASSWORD:-quantifeel}
+      # Dev fallback secret (same as application.yml) so the stack boots out of
+      # the box. Override JWT_SECRET in .env for anything real.
+      JWT_SECRET: ${JWT_SECRET:-5nPPnsmRZG8wb5ZgiW0+eUxPbABkeVkSGRAaiaCy/TTn7PJB3LUd/FFF+JBRp6Mw}
+      JWT_EXPIRATION_MS: ${JWT_EXPIRATION_MS:-86400000}
+      SERVER_PORT: "8080"
+      # Empty = default profile (Swagger UI on). Set to "prod" for hardened deploys.
+      SPRING_PROFILES_ACTIVE: ${SPRING_PROFILES_ACTIVE:-}
+    ports:
+      - "8080:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:8080/health || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 40s
+
+  frontend:
+    build:
+      context: ./frontend
+    container_name: quantifeel-frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+
+volumes:
+  quantifeel-pgdata:

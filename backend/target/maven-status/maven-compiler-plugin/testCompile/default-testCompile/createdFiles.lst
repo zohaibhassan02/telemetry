@@ -1,0 +1,13 @@
+com/quantifeel/user/UserRepositoryTest.class
+com/quantifeel/sensor/SensorControllerIT.class
+com/quantifeel/seed/SeedServiceTest.class
+com/quantifeel/sensor/ProductionLineControllerIT.class
+com/quantifeel/auth/AuthControllerIT.class
+com/quantifeel/reading/ReadingServiceTest.class
+com/quantifeel/TestcontainersConfiguration.class
+com/quantifeel/anomaly/AnomalyServiceTest.class
+com/quantifeel/reading/SensorReadingRepositoryTest.class
+com/quantifeel/anomaly/AnomalyControllerIT.class
+com/quantifeel/AbstractIntegrationTest.class
+com/quantifeel/sensor/SensorRepositoryTest.class
+com/quantifeel/RepositoryTest.class

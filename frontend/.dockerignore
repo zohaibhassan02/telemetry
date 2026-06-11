@@ -1,0 +1,14 @@
+# node_modules is reinstalled from the lockfile inside the build stage; dist is
+# rebuilt. Shipping either into the context just bloats and slows the build.
+node_modules/
+dist/
+.git/
+.gitignore
+.idea/
+.vscode/
+.DS_Store
+*.log
+.env
+.env.*
+Dockerfile
+.dockerignore

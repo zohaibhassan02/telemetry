@@ -1,0 +1,25 @@
+# Production profile. All secrets/credentials MUST come from the environment;
+# there are no fallback defaults here on purpose, so a misconfigured deploy
+# fails fast rather than silently pointing at the wrong database.
+spring:
+  datasource:
+    url: ${DB_URL}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+  jpa:
+    show-sql: false
+
+# No default secret in prod: a missing JWT_SECRET must fail the boot, not fall
+# back to the shared dev key.
+app:
+  jwt:
+    secret: ${JWT_SECRET}
+
+# Swagger UI is typically disabled in production; flip to true if you need it.
+springdoc:
+  swagger-ui:
+    enabled: false
+
+logging:
+  level:
+    root: INFO
